@@ -8,7 +8,7 @@ export const CONFIG = {
   COMPANY_EMAIL: "support@gmbuy.com",
   COMPANY_PHONE: "+2349000000000",
   COMPANY_ADDRESS: "Lagos, Nigeria",
-  FRONTEND_URL: "http://localhost:51723",
+  FRONTEND_URL: "https://gmbuy.onrender.com",
   // Use import.meta.env for Vite environment variables
 
   // Logo Configuration
