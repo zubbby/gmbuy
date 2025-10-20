@@ -78,9 +78,10 @@ const Header = () => {
       {/* Main Header */}
       <div className="bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-4">
+          {/* Allow wrapping so header items stack on narrow viewports */}
+          <div className="flex items-center justify-between py-4 flex-wrap">
             {/* Logo Section */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 flex-shrink-0">
               <Link to="/" className="flex items-center space-x-3">
                 <div className="w-16 h-14 ">
                   <img
@@ -129,10 +130,11 @@ const Header = () => {
               </Link>
             </div>
 
-
-
-            {/* Search Bar - Enhanced */}
-            <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-4 lg:mx-8">
+            {/* Search Bar - responsive: becomes full-width on small screens and sits under the logo */}
+            <form
+              onSubmit={handleSearch}
+              className="order-3 w-full lg:order-2 lg:flex-1 lg:max-w-2xl lg:mx-8 mx-0 mt-3 lg:mt-0"
+            >
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Search className="h-5 w-5 text-gray-400" />
@@ -142,11 +144,11 @@ const Header = () => {
                   placeholder="Search for products, brands and more..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="block w-full pl-12 pr-20 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-gray-500 text-gray-900 placeholder-gray-500 bg-gray-50 hover:bg-white transition-all duration-200"
+                  className="block w-full pl-12 pr-20 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-gray-500 text-gray-900 placeholder-gray-500 bg-gray-50"
                 />
                 <button
                   type="submit"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-2 rounded-r-lg hover:from-gray-800 hover:to-gray-900 transition-all duration-200"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-2 rounded-r-lg hover:from-gray-800 hover:to-gray-900"
                 >
                   <Search size={18} />
                 </button>
@@ -154,7 +156,7 @@ const Header = () => {
             </form>
 
             {/* Right Section */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 order-2 lg:order-3">
             {/* Language/Currency Selector */}
             <div className="hidden md:flex items-center space-x-4 text-sm text-gray-600">
               {/* Google Translate Widget - Standard implementation */}
@@ -285,7 +287,7 @@ const Header = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="flex items-center space-x-2 bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-2 rounded-lg hover:from-gray-800 hover:to-gray-900 transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="flex items-center space-x-2 bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-2 rounded-lg hover:from-gray-800 hover:to-gray-900 transition-all duration-200"
                 >
                   <User size={18} />
                   <span className="hidden sm:inline">Sign In</span>
@@ -412,7 +414,7 @@ const Header = () => {
               </Link>
 
               {isAuthenticated && (
-                <>
+                <>  
                   <Link
                     to="/dashboard"
                     onClick={() => setIsMenuOpen(false)}
