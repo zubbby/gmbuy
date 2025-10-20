@@ -3,7 +3,7 @@ import { CONFIG } from '../config';
 
 const api = axios.create({
   // Use full backend URL instead of relying on Vite proxy
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: 'https://gmbuy-api.onrender.com',
   headers: {
     'Content-Type': 'application/json',
   },

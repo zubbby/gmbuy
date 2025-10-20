@@ -7,9 +7,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https//gmbuy-api.onrender.com',
+        target: 'https://gmbuy-api.onrender.com',
         changeOrigin: true,
-        secure: false
+        secure: true
       }
     }
   }
