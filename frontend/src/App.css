@@ -1,8 +1,21 @@
+/* Defensive defaults to avoid horizontal overflow on small screens */
+body {
+  overflow-x: hidden;
+}
+
+/* make root padding responsive so mobile doesn't get large fixed padding */
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem; /* smaller default padding for mobile */
   text-align: center;
+}
+
+/* larger padding on wider screens */
+@media (min-width: 1024px) {
+  #root {
+    padding: 2rem;
+  }
 }
 
 .logo {
